@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/siteConfig';
+
+const servicos = [
+  {
+    id: 'reclamacao',
+    categoria: 'Atendimento',
+    titulo: 'Reclamação',
+    prazo: 'Até 20 dias úteis',
+    descricao: 'Demonstração de insatisfação relativa à prestação de serviço judicial ou administrativo nas comarcas e unidades do TJBA.',
+  },
+  {
+    id: 'celeridade',
+    categoria: 'Processual',
+    titulo: 'Pedido de Celeridade Processual',
+    prazo: 'Até 20 dias úteis',
+    descricao: 'Solicitação de verificação sobre processos com excesso de prazo para despacho, decisão ou cumprimento de ato cartorário.',
+  },
+  {
+    id: 'informacao',
+    categoria: 'Transparência',
+    titulo: 'Solicitação de Informação (LAI / e-SIC)',
+    prazo: 'Até 20 dias úteis',
+    descricao: 'Requerimento de acesso a dados públicos, documentos administrativos, estatísticas ou orientações institucionais.',
+  },
+  {
+    id: 'denuncia',
+    categoria: 'Integridade',
+    titulo: 'Denúncia',
+    prazo: 'Análise prioritária',
+    descricao: 'Comunicação de prática de ato ilícito, irregularidade administrativa ou conduta incompatível com o serviço público, com opção anônima.',
+  },
+  {
+    id: 'elogio',
+    categoria: 'Reconhecimento',
+    titulo: 'Elogio',
+    prazo: 'Registro imediato',
+    descricao: 'Reconhecimento e satisfação pelo bom atendimento prestado por magistrados, servidores ou colaboradores do Tribunal.',
+  },
+  {
+    id: 'sugestao',
+    categoria: 'Participação',
+    titulo: 'Sugestão de Melhoria',
+    prazo: 'Até 20 dias úteis',
+    descricao: 'Proposição de ideias ou aprimoramentos para os serviços presenciais e digitais oferecidos pelo Poder Judiciário baiano.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Carta de Serviços da Ouvidoria Judicial do TJBA',
+  url: `${SITE.url}/servicos`,
+  itemListElement: servicos.map((s, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: s.titulo,
+      description: s.descricao,
+      provider: {
+        '@id': `${SITE.url}/#organization`,
+      },
+      areaServed: {
+        '@type': 'State',
+        name: 'Bahia',
+      },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Serviços e Carta de Atendimento"
+  description="Conheça todos os serviços oferecidos pela Ouvidoria Judicial do TJBA: reclamações, celeridade processual, denúncias, pedidos de informação (LAI), sugestões e elogios."
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Serviços', url: '/servicos' },
+  ]}
+  extraSchema={serviceSchema}
+>
+  <section class="bg-tjba-dark text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-300 mb-3">
+        <a href="/" class="hover:text-tjba-gold">Início</a>
+        <span class="mx-2">/</span>
+        <span class="text-tjba-gold font-semibold">Serviços</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Carta de Serviços</h1>
+      <p class="text-slate-300 text-base mt-3 max-w-2xl">
+        Consulte os tipos de manifestações acolhidos pela Ouvidoria Judicial, prazos estimados e como acionar cada atendimento.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <!-- Filtro de Categoria -->
+    <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filtrar serviços por categoria">
+      <button type="button" data-filter="todos" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-tjba-dark text-white transition">
+        Todos
+      </button>
+      {['Atendimento', 'Processual', 'Transparência', 'Integridade', 'Reconhecimento', 'Participação'].map((cat) => (
+        <button type="button" data-filter={cat} class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-tjba-primary transition">
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Grade de Serviços -->
+    <div id="servicos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {servicos.map((servico) => (
+        <article
+          data-categoria={servico.categoria}
+          class="servico-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-tjba-gold transition"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-tjba-primary text-xs font-bold">
+                {servico.categoria}
+              </span>
+              <span class="text-xs text-slate-500 font-medium">{servico.prazo}</span>
+            </div>
+            <h2 class="text-lg font-extrabold text-tjba-dark mb-2">{servico.titulo}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">{servico.descricao}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <a
+              href={`/contato?tipo=${encodeURIComponent(servico.titulo)}#formulario`}
+              class="inline-flex items-center text-sm font-bold text-tjba-primary hover:text-tjba-gold transition"
+            >
+              Acionar este serviço &rarr;
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.servico-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      buttons.forEach((b) => {
+        b.classList.remove('bg-tjba-dark', 'text-white', 'font-bold');
+        b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700', 'font-semibold');
+      });
+      btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700', 'font-semibold');
+      btn.classList.add('bg-tjba-dark', 'text-white', 'font-bold');
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-categoria');
+        if (filter === 'todos' || cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

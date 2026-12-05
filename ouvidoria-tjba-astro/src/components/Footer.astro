@@ -1,0 +1,45 @@
+---
+import { SITE } from '../data/siteConfig';
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-tjba-dark text-slate-300 border-t-4 border-tjba-gold mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+      <div class="md:col-span-5 space-y-3">
+        <h2 class="text-white font-bold text-lg">{SITE.name}</h2>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Órgão de comunicação direta entre a sociedade e o {SITE.institution}, atuando com transparência, ética, acessibilidade e proteção de dados pessoais (LGPD).
+        </p>
+        <p class="text-xs text-slate-400">
+          {SITE.contact.address} — {SITE.contact.city}/{SITE.contact.state} • CEP {SITE.contact.postalCode}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Navegação</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/" class="hover:text-tjba-gold transition">Início</a></li>
+          <li><a href="/sobre" class="hover:text-tjba-gold transition">Sobre a Ouvidoria</a></li>
+          <li><a href="/servicos" class="hover:text-tjba-gold transition">Carta de Serviços</a></li>
+          <li><a href="/contato" class="hover:text-tjba-gold transition">Contato e Manifestação</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Atendimento</h3>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li><strong>Teleatendimento:</strong> {SITE.contact.phone}</li>
+          <li><strong>Telefone Local:</strong> {SITE.contact.phoneLocal}</li>
+          <li><strong>E-mail:</strong> {SITE.contact.email}</li>
+          <li class="text-xs text-slate-400 pt-1">{SITE.contact.hours}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+      <p>&copy; {currentYear} {SITE.institution}. Protótipo institucional em Astro.</p>
+      <p>Resolução CNJ nº 432/2021 • LAI nº 12.527/2011 • LGPD nº 13.709/2018</p>
+    </div>
+  </div>
+</footer>

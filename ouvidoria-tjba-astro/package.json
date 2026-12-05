@@ -1,0 +1,23 @@
+{
+  "name": "ouvidoria-judicial-tjba",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Portal Institucional da Ouvidoria Judicial do Tribunal de Justiça do Estado da Bahia em Astro",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/tailwind": "^5.1.2",
+    "astro": "^4.16.0",
+    "tailwindcss": "^3.4.14"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true,
+    "sharp@0.33.5": true
+  }
+}

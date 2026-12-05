@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/siteConfig';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Sobre a Ouvidoria Judicial do TJBA',
+  url: `${SITE.url}/sobre`,
+  description: 'Conheça a missão, visão, valores, competências e base legal da Ouvidoria Judicial do Tribunal de Justiça do Estado da Bahia.',
+};
+---
+
+<BaseLayout
+  title="Sobre a Ouvidoria"
+  description="Conheça a missão, visão, valores, competências e o marco legal da Ouvidoria Judicial do Tribunal de Justiça do Estado da Bahia (TJBA)."
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Sobre a Ouvidoria', url: '/sobre' },
+  ]}
+  extraSchema={aboutSchema}
+>
+  <!-- Cabeçalho da Página -->
+  <section class="bg-tjba-dark text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-300 mb-3">
+        <a href="/" class="hover:text-tjba-gold">Início</a>
+        <span class="mx-2">/</span>
+        <span class="text-tjba-gold font-semibold">Sobre a Ouvidoria</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Sobre a Ouvidoria Judicial</h1>
+      <p class="text-slate-300 text-base mt-3 max-w-2xl">
+        Instrumento democrático de participação social, escuta qualificada e aprimoramento da prestação jurisdicional na Bahia.
+      </p>
+    </div>
+  </section>
+
+  <!-- Missão, Visão e Valores -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+        <h2 class="text-lg font-extrabold text-tjba-dark mb-2">Missão</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Promover a interlocução transparente e eficiente entre o cidadão e o Tribunal de Justiça do Estado da Bahia, contribuindo para o aperfeiçoamento dos serviços judiciais.
+        </p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+        <h2 class="text-lg font-extrabold text-tjba-dark mb-2">Visão</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Ser referência nacional em escuta ativa, acessibilidade digital e resolutividade no âmbito das ouvidorias do Poder Judiciário brasileiro.
+        </p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+        <h2 class="text-lg font-extrabold text-tjba-dark mb-2">Valores</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Ética, imparcialidade, transparência, celeridade, empatia no atendimento e respeito integral aos direitos fundamentais e à proteção de dados.
+        </p>
+      </div>
+    </div>
+
+    <!-- Competências e Limites de Atuação -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-extrabold text-tjba-dark mb-4">O que a Ouvidoria faz</h2>
+        <ul class="space-y-3 text-sm text-slate-700 list-disc pl-5">
+          <li>Recebe reclamações, denúncias, elogios, sugestões e pedidos de informação (e-SIC/LAI).</li>
+          <li>Encaminha demandas às unidades judiciais e administrativas competentes e monitora os prazos.</li>
+          <li>Produz relatórios gerenciais e estatísticos para subsidiar a alta administração do TJBA.</li>
+          <li>Garante atendimento acessível e proteção aos dados pessoais do manifestante.</li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+        <h2 class="text-xl font-extrabold text-tjba-dark mb-4">Limites de Atuação</h2>
+        <ul class="space-y-3 text-sm text-slate-700 list-disc pl-5">
+          <li>Não possui competência jurisdicional para alterar, suspender ou revisar decisões judiciais.</li>
+          <li>Não presta consultoria jurídica nem substitui a atuação de advogados ou da Defensoria Pública.</li>
+          <li>Não atua como instância recursal de processos em tramitação.</li>
+          <li>Demandas disciplinares graves são encaminhadas à Corregedoria competente.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Base Legal -->
+    <div class="bg-tjba-primary text-white rounded-2xl p-8">
+      <h2 class="text-xl font-bold text-tjba-gold mb-3">Base Legal e Normativa</h2>
+      <p class="text-sm text-slate-200 leading-relaxed">
+        A atuação da Ouvidoria Judicial observa a <strong>Resolução CNJ nº 432/2021</strong> (atribuições e funcionamento das Ouvidorias do Poder Judiciário), a <strong>Lei nº 12.527/2011</strong> (Lei de Acesso à Informação — LAI), a <strong>Lei nº 13.460/2017</strong> (Código de Defesa dos Usuários de Serviços Públicos) e a <strong>Lei nº 13.709/2018</strong> (Lei Geral de Proteção de Dados — LGPD).
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,132 @@
+---
+import { SITE, type BreadcrumbItem } from '../data/siteConfig';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  breadcrumbs = [],
+  extraSchema,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const fullTitle = title.includes('TJBA') ? title : `${title} | ${SITE.name}`;
+
+// Schema base da Organização Governamental (Ouvidoria Judicial do TJBA)
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'GovernmentOrganization',
+  '@id': `${SITE.url}/#organization`,
+  name: 'Ouvidoria Judicial do Tribunal de Justiça do Estado da Bahia',
+  alternateName: 'Ouvidoria Judicial TJBA',
+  url: SITE.url,
+  logo: `${SITE.url}/favicon.svg`,
+  description: SITE.defaultDescription,
+  parentOrganization: {
+    '@type': 'GovernmentOrganization',
+    name: 'Tribunal de Justiça do Estado da Bahia (TJBA)',
+    url: 'https://www.tjba.jus.br',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.contact.address,
+    addressLocality: SITE.contact.city,
+    addressRegion: SITE.contact.state,
+    postalCode: SITE.contact.postalCode,
+    addressCountry: 'BR',
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+55-71-3372-0000',
+      contactType: 'customer service',
+      areaServed: 'BR-BA',
+      availableLanguage: ['Portuguese'],
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '08:00',
+        closes: '18:00',
+      },
+    },
+  ],
+};
+
+// Schema do WebSite
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  inLanguage: 'pt-BR',
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+
+// Schema de BreadcrumbList (quando informado)
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: new URL(item.url, SITE.url).toString(),
+        })),
+      }
+    : null;
+
+const schemas: Record<string, unknown>[] = [organizationSchema, websiteSchema];
+if (breadcrumbSchema) schemas.push(breadcrumbSchema);
+if (extraSchema) {
+  if (Array.isArray(extraSchema)) {
+    schemas.push(...extraSchema);
+  } else {
+    schemas.push(extraSchema);
+  }
+}
+---
+
+<!-- Meta Tags Essenciais de SEO -->
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content={SITE.institution} />
+<meta name="theme-color" content="#0f2942" />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={SITE.ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={SITE.ogImage} />
+
+<!-- Dados Estruturados Schema.org (JSON-LD) -->
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}
